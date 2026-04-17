@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>Paketini Seç | Lion Fitness</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        .package-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+        .package-card {
+            background: #1a1a1a;
+            border: 2px solid #333;
+            border-radius: 15px;
+            padding: 30px;
+            width: 200px;
+            text-align: center;
+            transition: 0.4s;
+            cursor: pointer;
+        }
+        /* Hər paket üçün fərqli neon rəngi */
+        .student { border-color: #00ff00; }
+        .student:hover { box-shadow: 0 0 20px #00ff00; transform: scale(1.05); }
+        
+        .active-always { border-color: #00f3ff; }
+        .active-always:hover { box-shadow: 0 0 20px #00f3ff; transform: scale(1.05); }
+
+        .business { border-color: #ff00de; }
+        .business:hover { box-shadow: 0 0 20px #ff00de; transform: scale(1.05); }
+
+        .elite { border-color: #ffcc00; }
+        .elite:hover { box-shadow: 0 0 20px #ffcc00; transform: scale(1.05); }
+
+        h3 { margin-bottom: 20px; text-transform: uppercase; }
+        .price { font-size: 1.5rem; font-weight: bold; display: block; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <h1 class="neon-title" style="text-align: center;">PAKETİNİ <span class="gold">SEÇ</span></h1>
+        <div class="package-container">
+            <div class="package-card student" onclick="selectPackage('Tələbə')">
+                <h3>Tələbə</h3>
+                <span class="price">30 AZN</span>
+                <p>08:00 - 16:00 arası giriş</p>
+            </div>
+            <div class="package-card active-always" onclick="selectPackage('Daim Aktiv')">
+                <h3>Daim Aktiv</h3>
+                <span class="price">50 AZN</span>
+                <p>24/7 Limitsiz giriş</p>
+            </div>
+            <div class="package-card business" onclick="selectPackage('Biznes')">
+                <h3>Biznes</h3>
+                <span class="price">80 AZN</span>
+                <p>VIP Dolab + Crossfit</p>
+            </div>
+            <div class="package-card elite" onclick="selectPackage('Elite')">
+                <h3>Elite</h3>
+                <span class="price">150 AZN</span>
+                <p>Şəxsi Məşqçi + SPA</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function selectPackage(packageName) {
+            const email = localStorage.getItem('userEmail'); // Giriş edəndə yadda saxlayacağıq
+            const response = await fetch('/select-package', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, package: packageName })
+            });
+            const data = await response.json();
+            alert(data.message);
+            window.location.href = "/dashboard.html"; // Seçimdən sonra profilə getsin
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lion Fitness Club | Elite Membership</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1 class="neon-title">LION <span class="gold">FITNESS</span></h1>
+            <p class="subtitle">GÜCÜNÜ KƏŞF ET</p>
+        </div>
+
+        <div class="auth-box" id="authBox">
+            <div class="tab-buttons">
+                <button onclick="switchTab('login')" id="loginTab" class="active">GİRİŞ</button>
+                <button onclick="switchTab('register')" id="registerTab">QEYDİYYAT</button>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <div class="input-group">
+                    <input type="email" id="loginEmail" placeholder="E-mail ünvanınız" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="loginPassword" placeholder="Şifrəniz" required>
+                </div>
+                <button type="submit" class="neon-btn">DAXİL OL</button>
+            </form>
+
+            <form id="registerForm" class="auth-form" style="display: none;">
+                <div class="input-group">
+                    <input type="text" id="regFullName" placeholder="Ad və Soyad" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="regEmail" placeholder="E-mail ünvanınız" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="regPassword" placeholder="Şifrə təyin edin" required>
+                </div>
+                <button type="submit" class="neon-btn gold-btn">HESAB YARAT</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <script>
+        // Səhifə daxilində Tab keçidləri üçün kiçik funksiya
+        function switchTab(type) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const loginTab = document.getElementById('loginTab');
+            const registerTab = document.getElementById('registerTab');
+
+            if (type === 'login') {
+                loginForm.style.display = 'block';
+                registerForm.style.display = 'none';
+                loginTab.classList.add('active');
+                registerTab.classList.remove('active');
+            } else {
+                loginForm.style.display = 'none';
+                registerForm.style.display = 'block';
+                registerTab.classList.add('active');
+                loginTab.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>

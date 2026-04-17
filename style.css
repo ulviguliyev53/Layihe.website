@@ -1,0 +1,63 @@
+:root {
+    --neon-cyan: #00f3ff;
+    --neon-gold: #ffcc00;
+    --dark-bg: #0a0a0a;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.neon-title {
+    font-size: 3rem;
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan);
+    margin-bottom: 5px;
+}
+
+.gold { color: var(--neon-gold); text-shadow: 0 0 10px var(--neon-gold); }
+
+.auth-box {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 25px rgba(0, 243, 255, 0.2);
+    width: 350px;
+}
+
+.tab-buttons { display: flex; justify-content: space-around; margin-bottom: 20px; }
+
+.tab-buttons button {
+    background: none; border: none; color: #888; cursor: pointer; font-weight: bold; padding: 10px;
+}
+
+.tab-buttons button.active {
+    color: var(--neon-cyan); border-bottom: 2px solid var(--neon-cyan);
+}
+
+input {
+    width: 100%; padding: 12px; margin: 10px 0;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid #333; border-radius: 5px; color: white; box-sizing: border-box;
+}
+
+input:focus { border-color: var(--neon-cyan); outline: none; }
+
+.neon-btn {
+    width: 100%; padding: 12px; margin-top: 15px; border: none; border-radius: 5px;
+    background: var(--neon-cyan); color: black; font-weight: bold; cursor: pointer;
+    box-shadow: 0 0 15px var(--neon-cyan); transition: 0.3s;
+}
+
+.gold-btn { background: var(--neon-gold); box-shadow: 0 0 15px var(--neon-gold); }
